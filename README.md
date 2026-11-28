@@ -8,7 +8,7 @@
 
 ## 从同步链到参考时间
 
-准备 [MoonBit](https://www.moonbitlang.cn/download/) 和 Node.js 22 或更新版本。在仓库根目录运行：
+准备 [MoonBit](https://www.moonbitlang.cn/download/)（moonc 0.10.16 或更新版本，验收验证使用 0.10.20）和 Node.js 22 或更新版本。先运行 `moon version --all` 核对版本。在仓库根目录运行：
 
 ```sh
 moon update
@@ -29,7 +29,7 @@ moon run console --target js -- network-audit ref captures/clock-network/conflic
 
 ## 双设备拟合与原台架
 
-准备 [MoonBit](https://www.moonbitlang.cn/download/)（本轮验证版本为 moonc 0.10.19）与 Node.js 22 或更新版本。以下命令在仓库根目录执行。先审计拟合，再生成校准记录，最后用留出事件比较误差。
+以下命令在仓库根目录执行。先审计拟合，再生成校准记录，最后用留出事件比较误差。
 
 ```sh
 moon update
@@ -84,6 +84,8 @@ moon check --target js --deny-warn
 moon test --target js --deny-warn
 moon build console --target js --release
 moon fmt --check
+moon fmt captures/verify-bench.mbtx --check
+moon package --list
 ```
 
 代码采用 [MIT](LICENSE) 许可。命令行通过 [moonbitlang/x](https://github.com/moonbitlang/x) 读取文件。

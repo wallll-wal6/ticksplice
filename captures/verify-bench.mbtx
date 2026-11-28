@@ -1,10 +1,11 @@
 ----
 import {
-  "moonbitlang/async",
-  "moonbitlang/async/shell",
+  "moonbitlang/async@0.22.7",
+  "moonbitlang/async@0.22.7/shell",
   "moonbitlang/core/json",
 }
 ----
+
 
 ///|
 async fn replay(args : Array[String]) -> (Int32, Array[String]) {
