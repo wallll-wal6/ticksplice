@@ -27,10 +27,10 @@ fn score(
   holdout : ArrayView[@calibration.Anchor],
 ) -> Json raise {
   guard !holdout.is_empty() else { raise EmptyHoldout }
-  let used : Set[Int64] = Set([])
+  let used : Map[Int64, Unit] = Map([])
   let mut offset = None
   for item in result.evidence {
-    used.add(item.anchor.device_us)
+    used[item.anchor.device_us] = ()
     if item.accepted && offset is None {
       offset = Some(item.anchor.reference_us - item.anchor.device_us)
     }
@@ -44,7 +44,7 @@ fn score(
     if used.contains(device) {
       raise OverlappingHoldout(device)
     }
-    used.add(device)
+    used[device] = ()
     let projected = result.clock.project(device)
     baseline.push(
       (pair.reference_us - device - baseline_offset).abs().to_double(),

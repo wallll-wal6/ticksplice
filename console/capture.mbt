@@ -65,13 +65,13 @@ fn validate_columns(
   header : ArrayView[String],
   reserved : ArrayView[String],
 ) -> Unit raise InputError {
-  let names : Set[String] = Set([])
+  let names : Map[String, Unit] = Map([])
   for name in header {
     if name.is_empty() || names.contains(name) || reserved.contains(name) {
       raise BadHeader(
         "capture column names must be unique and cannot be empty or reserved",
       )
     }
-    names.add(name)
+    names[name] = ()
   }
 }

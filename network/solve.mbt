@@ -192,7 +192,7 @@ pub fn solve(
     link_ids: [],
   }
   let paths : Map[String, Path] = Map([(reference, root)])
-  let tree : Set[Int32] = Set([])
+  let tree : Map[Int32, Unit] = Map([])
   let queue = [reference]
   let mut head = 0
   while head < queue.length() {
@@ -210,7 +210,7 @@ pub fn solve(
           clocks: ReadOnlyArray::from_array([arc.neighbor, ..path.clocks]),
           link_ids: ReadOnlyArray::from_array([arc.id, ..path.link_ids]),
         }
-        tree.add(arc.id)
+        tree[arc.id] = ()
         queue.push(arc.neighbor)
       }
     }
