@@ -97,3 +97,33 @@ test "empty fits and a failed consensus produce explicit errors" {
     _ => fail("expected insufficient consensus rejection")
   }
 }
+
+///|
+test "projection validates the rounded timestamp at both range boundaries" {
+  let maximum = 9_007_199_254_740_991L
+  let near_zero = @calibration.calibrate([
+    { device_us: 1L, reference_us: 0L, },
+    { device_us: 2L, reference_us: 1L, },
+    { device_us: 3L, reference_us: 3L, },
+  ])
+  let near_maximum = @calibration.calibrate([
+    { device_us: 1L, reference_us: maximum - 3L, },
+    { device_us: 2L, reference_us: maximum - 1L, },
+    { device_us: 3L, reference_us: maximum, },
+  ])
+  // The fitted endpoints are about one sixth of a microsecond outside.
+  assert_eq(near_zero.clock.project(1L), 0L)
+  assert_eq(near_maximum.clock.project(3L), maximum)
+  try near_zero.clock.project(0L) catch {
+    ProjectionOutOfRange => ()
+    error => raise error
+  } noraise {
+    _ => fail("expected a negative rounded timestamp to be rejected")
+  }
+  try near_maximum.clock.project(4L) catch {
+    ProjectionOutOfRange => ()
+    error => raise error
+  } noraise {
+    _ => fail("expected rounded timestamp above the maximum to be rejected")
+  }
+}

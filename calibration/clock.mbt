@@ -74,10 +74,11 @@ pub fn ClockMap::project(
   guard valid_timestamp(device_us) else { raise InvalidTimestamp }
   let delta = self.intercept +
     self.rate * (device_us - self.device_origin).to_double()
+  let rounded = delta.round()
   let lower = -self.reference_origin
   let upper = max_timestamp - self.reference_origin
-  guard delta >= lower.to_double() && delta <= upper.to_double() else {
+  guard rounded >= lower.to_double() && rounded <= upper.to_double() else {
     raise ProjectionOutOfRange
   }
-  self.reference_origin + delta.round().to_int64()
+  self.reference_origin + rounded.to_int64()
 }
