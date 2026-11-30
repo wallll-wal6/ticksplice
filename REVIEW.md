@@ -1,19 +1,19 @@
 # 章程核对记录
 
-## 2026 年 11 月 28 日结项核对
+## 2026 年 11 月 30 日结项核对
 
-本轮验收范围以最新版[申报内容](SUBMISSION.md)为准，核心交付是离线多设备时钟图、多跳换算、覆盖标注和冗余路径冲突拦截。下表按参赛者提供的十月九项指南复核。十一月验收步骤、材料和期限以组委会当期通知为准。 [比赛官网](https://moonbitlang.github.io/Hackathon2026/) · [赛事章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd)
+本轮验收范围以最新版[申报内容](SUBMISSION.md)为准，核心交付是离线多设备时钟图、多跳换算、覆盖标注和冗余路径冲突拦截。下表按十一月验收指南逐项复核。组委会按北京时间 11 月 30 日 23:59 的仓库快照于 12 月第一周验收。已通过报名审核的选手无需在验收前另交表格。 [比赛官网](https://moonbitlang.github.io/Hackathon2026/) · [赛事章程](https://bxup9uklfcb.feishu.cn/wiki/Dx4Bwd6D1i3GfHkajQCcF7SznEd)
 
-| 十月参考项 | TickSplice 证据 |
+| 十一月验收项 | TickSplice 证据 |
 | --- | --- |
-| 1. MoonBit 主实现与版本 | `calibration/`、`network/`、`console/` 均使用 MoonBit。本地以 moonc 0.10.20 验证，高于 0.10.16 |
+| 1. MoonBit 主实现与版本 | `calibration/`、`network/`、`console/` 均使用 MoonBit。用 moonc 1.0.0-rc1 复验，满足十一月最低版本要求 |
 | 2. 仓库公开与开发记录 | GitHub 仓库公开，默认分支为 `main`。公开历史记录了从双设备拟合到时钟图的演进，时钟图功能见提交 `0e01002` |
 | 3. 声明功能 | 两跳换算、覆盖与外推、断开分量、冗余路径冲突和拒绝导出均有端到端断言 |
 | 4. README 可复现 | 提供 Mooncakes 安装、单命令台架复验、同步链样例，并说明 CSV、容差和结果边界 |
-| 5. CI | 工作流覆盖严格检查、测试、JS release 构建、回放、格式检查和打包检查。 [GitHub Actions](https://github.com/wallll-wal6/ticksplice/actions/workflows/clock-checks.yml) |
+| 5. CI | 工作流记录 MoonBit 工具链版本，覆盖严格检查、测试、JS release 构建、回放、格式检查和打包检查。 [GitHub Actions](https://github.com/wallll-wal6/ticksplice/actions/workflows/clock-checks.yml) |
 | 6. 可运行示例 | [时钟图实验](captures/clock-network/README.md)给出输入、命令和预期结果，另有可测试的库文档 |
-| 7. 核心路径测试 | 结项版本在 moonc 0.10.20 下默认目标 23 项、JS 目标 31 项通过，另运行 `moon run captures/verify-bench.mbtx --deny-warn` 验证 CLI |
-| 8. Mooncakes | 结项版本安装命令为 `moon add wallll-wal6/ticksplice@0.1.1`。图接口示例覆盖两跳换算和外推标记。 [Mooncakes 0.1.1](https://mooncakes.io/docs/wallll-wal6/ticksplice@0.1.1) · [图接口示例](network/README.mbt.md) |
+| 7. 核心路径测试 | 结项版本在 moonc 1.0.0-rc1 下默认目标 23 项、JS 目标 31 项通过，另运行 `moon run captures/verify-bench.mbtx --deny-warn` 验证 CLI |
+| 8. Mooncakes | 结项版本安装命令为 `moon add wallll-wal6/ticksplice@0.1.1`。用 moonc 1.0.0-rc1 在独立项目中复验已发布包，两跳换算和时间戳边界测试在默认、JS 目标上均通过。 [Mooncakes 0.1.1](https://mooncakes.io/docs/wallll-wal6/ticksplice@0.1.1) · [图接口示例](network/README.mbt.md) |
 | 9. 许可证与来源 | 根目录 MIT，依赖、参考和合成数据见 [THIRD_PARTY.md](THIRD_PARTY.md) |
 
 验收脚本固定了 async 版本，以便复现端到端检查。合成案例中传感器读数 1,000,000 µs 经两跳换算为 1,201,000 µs。另一案例中，三条边各自无剔除点，审计仍发现约 500 µs 的路径差值，导出退出码为 1 且标准输出为空。上述数值来自仓库合成样例。
@@ -22,7 +22,7 @@
 
 复核发现，双设备投影原本会在取整前拦截某些有效结果。例如拟合值为 −1/6 µs 时，最接近的整数 0 µs 属于有效范围。修正后先取整，再检查范围。回归测试同时覆盖 0、最大支持时间戳以及应当拒绝的越界值。该修复在结项版本的默认目标和 JS 目标测试中通过。严格检查、JS release 构建、项目格式检查和台架回放通过。解包后另用 Node 直接运行 release 命令行，验证了两跳结果和冲突时退出 1、标准输出为空。
 
-独立回放脚本的格式以 CI 工具链为准。本地 moonc 0.10.20 配套格式化器会在脚本头之后多插入一行空行，脚本可正常运行。
+项目源码和独立回放脚本均通过 MoonBit 1.0.0-rc1 工具链的格式检查。
 
 ## 初审与复审历史
 

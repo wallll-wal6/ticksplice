@@ -20,7 +20,7 @@ moon add wallll-wal6/ticksplice@0.1.1
 
 ## 从同步链到参考时间
 
-准备 [MoonBit](https://www.moonbitlang.cn/download/)（moonc 0.10.16 或更新版本，验收验证使用 0.10.20）和 Node.js 22 或更新版本。先运行 `moon version --all` 核对版本。在仓库根目录运行：
+准备 [MoonBit](https://www.moonbitlang.cn/download/)（moonc 1.0.0-rc1 或更新版本）和 Node.js 22 或更新版本。先运行 `moon version --all` 核对版本。在仓库根目录运行：
 
 ```sh
 moon update
